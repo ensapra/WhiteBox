@@ -1,0 +1,56 @@
+# Builds Dobby (the native hook library) for x86_64 from source and commits it next to the arm64
+# copy, so WhiteBox can run on x86_64 emulators for testing. Run by hand when Dobby changes.
+name: Build Dobby for x86_64
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/dobby.yml']
+
+permissions:
+  contents: write
+
+env:
+  DOBBY_COMMITS: 736f915 1dda4e4 0932d69 d95b5c9
+
+jobs:
+  dobby:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          git clone --quiet https://github.com/jmpews/Dobby.git /tmp/dobby
+          # Newer Dobby commits don't build for x86_64 Android; try these in order (oldest is
+          # closest to the arm64 copy and to dobby.h here).
+          for commit in $DOBBY_COMMITS; do
+            echo "::group::Dobby $commit"
+            git -C /tmp/dobby checkout --quiet --force "$commit"
+            git -C /tmp/dobby clean -qfdx
+            rm -rf /tmp/dobby-build
+            if cmake -S /tmp/dobby -B /tmp/dobby-build -G Ninja \
+                 -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_LATEST_HOME/build/cmake/android.toolchain.cmake" \
+                 -DANDROID_ABI=x86_64 -DANDROID_PLATFORM=android-24 -DCMAKE_BUILD_TYPE=Release \
+                 -DDOBBY_DEBUG=OFF -DDOBBY_GENERATE_SHARED=OFF -DPlugin.SymbolResolver=ON \
+               && cmake --build /tmp/dobby-build -j4; then
+              lib=$(find /tmp/dobby-build -name 'libdobby*.a' | head -1)
+              if [ -n "$lib" ]; then
+                echo "::endgroup::"
+                echo "Built from $commit: $lib"
+                mkdir -p Bcore/src/main/cpp/Dobby/x86_64
+                cp "$lib" Bcore/src/main/cpp/Dobby/x86_64/libdobby.a
+                echo "DOBBY_USED=$commit" >> "$GITHUB_ENV"
+                exit 0
+              fi
+            fi
+            echo "::endgroup::"
+          done
+          echo "::error::No Dobby commit built for x86_64"; exit 1
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Bcore/src/main/cpp/Dobby/x86_64/libdobby.a
+          git diff --cached --quiet && exit 0
+          git commit -m "Dobby x86_64 built from jmpews/Dobby@$DOBBY_USED"
+          git push
