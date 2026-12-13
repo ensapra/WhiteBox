@@ -1,6 +1,6 @@
 
-#ifndef BLACKBOX2_HIDDEN_API_H
-#define BLACKBOX2_HIDDEN_API_H
+#ifndef WHITEBOX2_HIDDEN_API_H
+#define WHITEBOX2_HIDDEN_API_H
 
 #include "jni.h"
 

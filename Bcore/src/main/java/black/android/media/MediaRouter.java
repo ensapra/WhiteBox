@@ -2,9 +2,9 @@ package black.android.media;
 
 import android.os.IInterface;
 
-import top.niunaijun.blackreflection.annotation.BClassName;
-import top.niunaijun.blackreflection.annotation.BField;
-import top.niunaijun.blackreflection.annotation.BStaticField;
+import com.ensapra.whitebox.reflection.annotation.BClassName;
+import com.ensapra.whitebox.reflection.annotation.BField;
+import com.ensapra.whitebox.reflection.annotation.BStaticField;
 
 @BClassName("android.media.MediaRouter")
 public interface MediaRouter {

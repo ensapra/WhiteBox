@@ -2,8 +2,8 @@ package black.com.android.internal.view.inputmethod;
 
 import android.os.IInterface;
 
-import top.niunaijun.blackreflection.annotation.BClassName;
-import top.niunaijun.blackreflection.annotation.BField;
+import com.ensapra.whitebox.reflection.annotation.BClassName;
+import com.ensapra.whitebox.reflection.annotation.BField;
 
 @BClassName("android.view.inputmethod.InputMethodManager")
 public interface InputMethodManager {

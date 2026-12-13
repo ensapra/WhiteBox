@@ -16,13 +16,13 @@ import android.view.Window;
 import java.util.List;
 import java.util.Map;
 
-import top.niunaijun.blackreflection.annotation.BClassName;
-import top.niunaijun.blackreflection.annotation.BConstructor;
-import top.niunaijun.blackreflection.annotation.BField;
-import top.niunaijun.blackreflection.annotation.BMethod;
-import top.niunaijun.blackreflection.annotation.BParamClassName;
-import top.niunaijun.blackreflection.annotation.BStaticField;
-import top.niunaijun.blackreflection.annotation.BStaticMethod;
+import com.ensapra.whitebox.reflection.annotation.BClassName;
+import com.ensapra.whitebox.reflection.annotation.BConstructor;
+import com.ensapra.whitebox.reflection.annotation.BField;
+import com.ensapra.whitebox.reflection.annotation.BMethod;
+import com.ensapra.whitebox.reflection.annotation.BParamClassName;
+import com.ensapra.whitebox.reflection.annotation.BStaticField;
+import com.ensapra.whitebox.reflection.annotation.BStaticMethod;
 
 @BClassName("android.app.ActivityThread")
 public interface ActivityThread {

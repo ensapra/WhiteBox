@@ -4,9 +4,9 @@ import android.location.Location;
 import android.os.IBinder;
 import android.os.IInterface;
 
-import top.niunaijun.blackreflection.annotation.BClassName;
-import top.niunaijun.blackreflection.annotation.BMethod;
-import top.niunaijun.blackreflection.annotation.BStaticMethod;
+import com.ensapra.whitebox.reflection.annotation.BClassName;
+import com.ensapra.whitebox.reflection.annotation.BMethod;
+import com.ensapra.whitebox.reflection.annotation.BStaticMethod;
 
 @BClassName("android.location.ILocationListener")
 public interface ILocationListener {

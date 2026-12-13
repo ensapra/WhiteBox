@@ -2,10 +2,10 @@ package black.android.app.job;
 
 import android.content.Intent;
 
-import top.niunaijun.blackreflection.annotation.BClassName;
-import top.niunaijun.blackreflection.annotation.BConstructor;
-import top.niunaijun.blackreflection.annotation.BField;
-import top.niunaijun.blackreflection.annotation.BMethod;
+import com.ensapra.whitebox.reflection.annotation.BClassName;
+import com.ensapra.whitebox.reflection.annotation.BConstructor;
+import com.ensapra.whitebox.reflection.annotation.BField;
+import com.ensapra.whitebox.reflection.annotation.BMethod;
 
 @BClassName("android.app.job.JobWorkItem")
 public interface JobWorkItem {

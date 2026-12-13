@@ -1,8 +1,8 @@
 package black.android.os;
 
 
-import top.niunaijun.blackreflection.annotation.BClassName;
-import top.niunaijun.blackreflection.annotation.BStaticMethod;
+import com.ensapra.whitebox.reflection.annotation.BClassName;
+import com.ensapra.whitebox.reflection.annotation.BStaticMethod;
 
 @BClassName("android.os.UserHandle")
 public interface UserHandle {

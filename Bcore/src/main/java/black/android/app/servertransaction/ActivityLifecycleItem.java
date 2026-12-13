@@ -1,8 +1,8 @@
 package black.android.app.servertransaction;
 
 
-import top.niunaijun.blackreflection.annotation.BClassName;
-import top.niunaijun.blackreflection.annotation.BMethod;
+import com.ensapra.whitebox.reflection.annotation.BClassName;
+import com.ensapra.whitebox.reflection.annotation.BMethod;
 
 @BClassName("android.app.servertransaction.ActivityLifecycleItem")
 public interface ActivityLifecycleItem {

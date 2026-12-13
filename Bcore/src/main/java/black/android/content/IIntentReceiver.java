@@ -3,8 +3,8 @@ package black.android.content;
 import android.content.Intent;
 import android.os.Bundle;
 
-import top.niunaijun.blackreflection.annotation.BClassName;
-import top.niunaijun.blackreflection.annotation.BMethod;
+import com.ensapra.whitebox.reflection.annotation.BClassName;
+import com.ensapra.whitebox.reflection.annotation.BMethod;
 
 @BClassName("android.content.IIntentReceiver")
 public interface IIntentReceiver {
