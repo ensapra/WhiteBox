@@ -16,6 +16,10 @@ import android.util.Log;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.view.animation.OvershootInterpolator;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.ViewGroup;
 
 
 public class LauncherActivity extends Activity {
@@ -125,6 +129,7 @@ public class LauncherActivity extends Activity {
             }
             
             
+            animateDots(findViewById(R.id.loading_dots));
             launchAppAsync(launchIntent, userId);
             
         } catch (Exception e) {
@@ -185,6 +190,25 @@ public class LauncherActivity extends Activity {
                 Slog.e(TAG, "Error launching app", e);
             }
         }, "AppLaunchThread").start();
+    }
+
+    /** Each dot fades and lifts in turn, over and over, while the app starts. */
+    private void animateDots(ViewGroup dots) {
+        if (dots == null) return;
+        float lift = -6 * getResources().getDisplayMetrics().density;
+        for (int i = 0; i < dots.getChildCount(); i++) {
+            View dot = dots.getChildAt(i);
+            dot.setAlpha(0.3f);
+            ObjectAnimator fade = ObjectAnimator.ofFloat(dot, View.ALPHA, 0.3f, 1f);
+            ObjectAnimator rise = ObjectAnimator.ofFloat(dot, View.TRANSLATION_Y, 0f, lift);
+            for (ObjectAnimator a : new ObjectAnimator[] {fade, rise}) {
+                a.setDuration(400);
+                a.setStartDelay(i * 150L);
+                a.setRepeatCount(ValueAnimator.INFINITE);
+                a.setRepeatMode(ValueAnimator.REVERSE);
+                a.start();
+            }
+        }
     }
 
     @Override

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launch splash colors. A host app overrides them by defining the same names in its own res. -->
+<resources>
+    <color name="whitebox_splash_background">#121212</color>
+    <color name="whitebox_splash_text">#EEEEEE</color>
+    <color name="whitebox_splash_accent">#BBBBBB</color>
+</resources>
