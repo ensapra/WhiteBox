@@ -21,6 +21,11 @@
     <uses-permission android:name="android.permission.REORDER_TASKS" />
 
     <application>
+        <service
+            android:name="com.ensapra.whitebox.core.system.ServerKeepAliveService"
+            android:exported="false"
+            android:process="@string/white_box_service_name" />
+
         <provider
             android:name="com.ensapra.whitebox.core.system.SystemCallProvider"
             android:authorities="${applicationId}.whitebox.SystemCallProvider"
