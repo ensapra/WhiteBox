@@ -2,8 +2,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!-- WhiteBox keeps only what games and emulators use: network, controllers, sound,
-         staying awake and the engine's own service. Apps inside the container cannot get
-         more than the host app declares. -->
+         staying awake, switching screens and the engine's own service. Apps inside the
+         container cannot get more than the host app declares. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
@@ -17,6 +17,8 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
+    <!-- Bringing an app's task to the front when it opens its next screen. -->
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
 
     <application>
         <provider
