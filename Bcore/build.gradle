@@ -19,7 +19,8 @@ android {
     defaultConfig {
         minSdk 24
         consumerProguardFiles 'consumer-rules.pro'
-        ndk { abiFilters 'arm64-v8a' }
+        // Phones are arm64. x86_64 is for testing on a PC or CI emulator: -Pwhitebox.abis=x86_64
+        ndk { abiFilters(*((project.findProperty('whitebox.abis') ?: 'arm64-v8a').toString().split(','))) }
     }
     buildFeatures {
         aidl true
