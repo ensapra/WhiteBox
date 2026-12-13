@@ -34,6 +34,7 @@ import com.ensapra.whitebox.fake.service.IDevicePolicyManagerProxy;
 import com.ensapra.whitebox.fake.service.IDisplayManagerProxy;
 import com.ensapra.whitebox.fake.service.IFingerprintManagerProxy;
 import com.ensapra.whitebox.fake.service.IGraphicsStatsProxy;
+import com.ensapra.whitebox.fake.service.ISearchManagerProxy;
 import com.ensapra.whitebox.fake.service.IJobServiceProxy;
 import com.ensapra.whitebox.fake.service.ILauncherAppsProxy;
 import com.ensapra.whitebox.fake.service.ILocationManagerProxy;
@@ -216,6 +217,8 @@ public class HookManager {
                 addInjector(new IFingerprintManagerProxy());
                 addInjector(new IGraphicsStatsProxy());
             }
+
+            addInjector(new ISearchManagerProxy());
             
             if (BuildCompat.isL()) {
                 addInjector(new IJobServiceProxy());
