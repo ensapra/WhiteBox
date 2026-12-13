@@ -176,30 +176,13 @@ public class LauncherActivity extends Activity {
     }
 
     
+    /** Starts the app off the main thread, so the splash draws while its process starts. */
     private void launchAppAsync(final Intent launchIntent, final int userId) {
         new Thread(() -> {
             try {
-                Slog.d(TAG, "Starting app launch in background thread");
-                
-                
-                Thread.sleep(100);
-                
-                
                 WhiteBoxCore.getBActivityManager().startActivity(launchIntent, userId);
-                
-                Slog.d(TAG, "App launch initiated successfully");
             } catch (Exception e) {
                 Slog.e(TAG, "Error launching app", e);
-                
-                
-                runOnUiThread(() -> {
-                    try {
-                        
-                        Slog.e(TAG, "Failed to launch app: " + e.getMessage());
-                    } catch (Exception uiException) {
-                        Slog.e(TAG, "Error showing error message", uiException);
-                    }
-                });
             }
         }, "AppLaunchThread").start();
     }
