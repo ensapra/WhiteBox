@@ -34,15 +34,15 @@ void DexFileHook::setFileReadonly(const char* filePath) {
 
     
     if (stat(filePath, &fileStat) != 0) {
-        ALOGD("DexFileHook::setFileReadonly: %s 不存在",filePath);
+        ALOGD("DexFileHook::setFileReadonly: %s does not exist",filePath);
         return;
     }
 
     
     
     if (chmod(filePath, S_IRUSR) != 0) {
-        ALOGD("DexFileHook::setFileReadonly: 设置文件 %s 为只读时出错",filePath);
+        ALOGD("DexFileHook::setFileReadonly: failed to make %s read-only",filePath);
     } else {
-        ALOGD("DexFileHook::setFileReadonly: 设置文件 %s 为只读成功",filePath);
+        ALOGD("DexFileHook::setFileReadonly: made %s read-only",filePath);
     }
 }

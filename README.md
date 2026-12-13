@@ -1,89 +1,80 @@
-# BlackBox - Virtual Engine
+# WhiteBox
 
-<p align="center">
-  <img src="assets/usage.gif" alt="BlackBox Banner" width="100%"/>
-</p>
+WhiteBox is an Android library that installs and runs APKs inside your own app, without installing them on the system. Each app inside gets its own private folders under your app's storage, so your app can read and write them, for example to back up or sync game saves.
 
-BlackBox is a virtual engine that allows you to clone and run virtual applications on Android devices without installing APKs. This project works on Android 5.0 to 14.0+ and supports multiple architectures (ARM64, ARMv7, x86).
+It is a slimmed-down fork of [NewBlackbox](https://github.com/ALEX5402/NewBlackbox), maintained for [Romora](https://github.com/ensapra/romora).
 
-## Overview
+## What it does
 
-This enhanced edition includes bug fixes, stability improvements, and Android 14+ compatibility tailored for modern devices.
+- Installs an APK into a private container and starts it like a normal app.
+- Redirects each app's data folder and shared storage into your app's own storage.
+- Needs no root.
+- Runs on 64-bit ARM (arm64-v8a) phones with Android 7.0 (API 24) or newer.
 
-### Key Features
+## Use it
 
-*   **Virtual App Cloning**: Run multiple instances of applications.
-*   **Sandboxed Environment**: Isolated process execution.
-*   **No Root Required**: Runs entirely in userspace.
-*   **Multi-Architecture**: Support for 32-bit and 64-bit apps.
-*   **Device Spoofing**: Modify device information for virtual apps.
-*   **Fake Location**: Spoof GPS coordinates.
+Add the modules to your `settings.gradle`:
 
-## Requirements
-
-*   **Android Version**: Android 5.0 (API 21) or higher.
-*   **RAM**: 2GB minimum recommended.
-*   **Architecture**: ARMv7a, ARM64-v8a, x86.
-
-## Build Instructions
-
-### Prerequisites
-*   Android Studio (Arctic Fox or newer)
-*   JDK 17
-*   Android SDK 34+
-*   NDK (Version 29.0.13846066)
-
-### Building from Source
-
-```bash
-# Clone the repository
-git clone https://github.com/your-repo/NewBlackbox.git
-cd NewBlackbox
-
-# Build Debug APK
-./gradlew assembleDebug
-
-# Build Release APK
-./gradlew assembleRelease
+```groovy
+include ':Bcore', ':black-reflection', ':compiler'
+project(':Bcore').projectDir = file('WhiteBox/Bcore')
+project(':black-reflection').projectDir = file('WhiteBox/black-reflection')
+project(':compiler').projectDir = file('WhiteBox/compiler')
 ```
 
-## Integration
+Add JitPack to your repositories (for FreeReflection), then depend on the engine:
 
-To use BlackBox Core in your own project, add the AAR dependency:
+```groovy
+dependencies { implementation project(':Bcore') }
+```
 
-```gradle
-dependencies {
-    implementation fileTree(dir: "libs", include: ["*.aar"])
+Start the engine from your `Application`:
+
+```kotlin
+class MyApplication : Application() {
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        BlackBoxCore.get().doAttachBaseContext(base, object : ClientConfiguration() {
+            override fun getHostPackageName() = base.packageName
+            override fun isEnableDaemonService() = false
+        })
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        BlackBoxCore.get().doCreate()
+    }
 }
 ```
 
-Refer to `Docs.md` for detailed API documentation.
+Then install and launch apps:
 
-## Troubleshooting
+```kotlin
+val result = BlackBoxCore.get().installPackageAsUser(File(apkPath), 0)
+BlackBoxCore.get().launchApk(result.packageName, 0)
+```
 
-*   **App Crashes**: Check logcat for UID mismatches or permission errors.
-*   **Installation Failures**: Verify potential architecture mismatches or storage permissions.
-*   **Android 15**: Ensure you are using the latest build which handles stricter security policies.
+The host app must use `targetSdk 28`. The engine reads APKs through a hidden Android parser that newer target levels block.
 
-## Credits
+## Build
 
-*   **Main Developer**: ALEX502
-*   **Original Framework**: VirtualApp, VirtualAPK
-*   **Native Hooks**: Dobby, xDL
-*   **Reflection**: BlackReflection, FreeReflection
+```bash
+./gradlew :Bcore:assembleRelease
+```
+
+You need JDK 21, the Android SDK (API 36) and an NDK. The build uses the NDK in `NDK_HOME` if set.
+
+## Changes from NewBlackbox
+
+- Removed the crash log upload. NewBlackbox sent the device's full logcat to a third-party server on every crash.
+- Cut the declared permissions from 226 to 13: network, controllers, sound, vibration, staying awake, notifications and the engine's own service. Apps inside the container can't get more than the host declares.
+- Removed the VPN service, the hardware feature requirements and plain-HTTP traffic.
+- Removed the demo app, its video and the Telegram build workflow.
+- Ships its keep rules to the host app, so R8 release builds keep the engine's framework stand-ins.
+- The engine's build file no longer needs values from a root project, so it works as a module in any Android project.
+- 64-bit ARM only.
+- Log messages in English only.
 
 ## License
 
-Copyright 2022 BlackBox
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-   http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
