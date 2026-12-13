@@ -1,9 +1,9 @@
 package black.android.content.pm;
 
-import top.niunaijun.blackreflection.annotation.BClassName;
-import top.niunaijun.blackreflection.annotation.BField;
-import top.niunaijun.blackreflection.annotation.BMethod;
-import top.niunaijun.blackreflection.annotation.BStaticMethod;
+import com.ensapra.whitebox.reflection.annotation.BClassName;
+import com.ensapra.whitebox.reflection.annotation.BField;
+import com.ensapra.whitebox.reflection.annotation.BMethod;
+import com.ensapra.whitebox.reflection.annotation.BStaticMethod;
 
 @BClassName("android.content.pm.PackageManager")
 public interface PackageManager {

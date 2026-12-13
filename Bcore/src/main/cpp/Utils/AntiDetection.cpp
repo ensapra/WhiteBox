@@ -53,8 +53,8 @@ static const char* blocked_files[] = {
     "/data/data/com.lbe.parallel",
     "/data/data/com.dual.dualspace",
     "/data/data/com.ludashi.superboost",
-    "/data/data/top.niunaijun.blackboxa",
-    "/blackbox",
+    "/data/data/com.ensapra.whiteboxa",
+    "/whitebox",
     "/virtual",
     
     

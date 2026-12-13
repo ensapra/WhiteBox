@@ -34,7 +34,7 @@ Start the engine from your `Application`:
 class MyApplication : Application() {
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(base)
-        BlackBoxCore.get().doAttachBaseContext(base, object : ClientConfiguration() {
+        WhiteBoxCore.get().doAttachBaseContext(base, object : ClientConfiguration() {
             override fun getHostPackageName() = base.packageName
             override fun isEnableDaemonService() = false
         })
@@ -42,16 +42,18 @@ class MyApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        BlackBoxCore.get().doCreate()
+        WhiteBoxCore.get().doCreate()
     }
 }
 ```
 
+Imports come from `com.ensapra.whitebox` (`WhiteBoxCore`, `app.configuration.ClientConfiguration`).
+
 Then install and launch apps:
 
 ```kotlin
-val result = BlackBoxCore.get().installPackageAsUser(File(apkPath), 0)
-BlackBoxCore.get().launchApk(result.packageName, 0)
+val result = WhiteBoxCore.get().installPackageAsUser(File(apkPath), 0)
+WhiteBoxCore.get().launchApk(result.packageName, 0)
 ```
 
 The host app must use `targetSdk 28`. The engine reads APKs through a hidden Android parser that newer target levels block.
@@ -74,6 +76,7 @@ You need JDK 21, the Android SDK (API 36) and an NDK. The build uses the NDK in 
 - The engine's build file no longer needs values from a root project, so it works as a module in any Android project.
 - 64-bit ARM only.
 - Log messages in English only.
+- Renamed: Java packages are `com.ensapra.whitebox` (engine), `com.ensapra.whitebox.reflection` (reflection helpers) and `com.ensapra.whitebox.jnihook`; the entry class is `WhiteBoxCore`, and the engine's folder, native library and process are named `whitebox`.
 
 ## License
 

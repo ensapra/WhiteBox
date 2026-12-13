@@ -2,8 +2,8 @@ package black.android.rms;
 
 import java.util.Map;
 
-import top.niunaijun.blackreflection.annotation.BClassName;
-import top.niunaijun.blackreflection.annotation.BField;
+import com.ensapra.whitebox.reflection.annotation.BClassName;
+import com.ensapra.whitebox.reflection.annotation.BField;
 
 @BClassName("android.rms.HwSysResImpl")
 public interface HwSysResImplP {

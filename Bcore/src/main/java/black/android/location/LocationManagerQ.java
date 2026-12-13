@@ -2,8 +2,8 @@ package black.android.location;
 
 import android.util.ArrayMap;
 
-import top.niunaijun.blackreflection.annotation.BClassName;
-import top.niunaijun.blackreflection.annotation.BField;
+import com.ensapra.whitebox.reflection.annotation.BClassName;
+import com.ensapra.whitebox.reflection.annotation.BField;
 
 @BClassName("android.location.LocationManager")
 public interface LocationManagerQ {

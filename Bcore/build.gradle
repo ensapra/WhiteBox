@@ -12,7 +12,7 @@ def installedNdk = { ->
 }
 
 android {
-    namespace 'top.niunaijun.blackbox'
+    namespace 'com.ensapra.whitebox'
     compileSdk 36
     ndkVersion installedNdk() ?: '29.0.13846066'
 

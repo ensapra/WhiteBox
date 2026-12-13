@@ -3,8 +3,8 @@ package black.android.net.wifi;
 import android.os.IBinder;
 import android.os.IInterface;
 
-import top.niunaijun.blackreflection.annotation.BClassName;
-import top.niunaijun.blackreflection.annotation.BStaticMethod;
+import com.ensapra.whitebox.reflection.annotation.BClassName;
+import com.ensapra.whitebox.reflection.annotation.BStaticMethod;
 
 @BClassName("android.net.wifi.IWifiManager")
 public interface IWifiManager {

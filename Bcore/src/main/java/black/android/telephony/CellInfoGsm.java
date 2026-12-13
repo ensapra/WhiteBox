@@ -3,9 +3,9 @@ package black.android.telephony;
 import android.telephony.CellIdentityGsm;
 import android.telephony.CellSignalStrengthGsm;
 
-import top.niunaijun.blackreflection.annotation.BClassName;
-import top.niunaijun.blackreflection.annotation.BConstructor;
-import top.niunaijun.blackreflection.annotation.BField;
+import com.ensapra.whitebox.reflection.annotation.BClassName;
+import com.ensapra.whitebox.reflection.annotation.BConstructor;
+import com.ensapra.whitebox.reflection.annotation.BField;
 
 @BClassName("android.telephony.CellInfoGsm")
 public interface CellInfoGsm {
