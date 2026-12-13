@@ -353,18 +353,18 @@ public class XiaomiPermissionManager {
         
         
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            summary.append("• POST_NOTIFICATIONS: ").append(isNotificationPermissionGranted() ? "GRANTED" : "DENIED").append("\n");
+            summary.append("- POST_NOTIFICATIONS: ").append(isNotificationPermissionGranted() ? "GRANTED" : "DENIED").append("\n");
         } else {
-            summary.append("• POST_NOTIFICATIONS: NOT_REQUIRED (Android < 12)\n");
+            summary.append("- POST_NOTIFICATIONS: NOT_REQUIRED (Android < 12)\n");
         }
         
         
         if (isXiaomiDevice()) {
-            summary.append("• Xiaomi Autostart: ").append(isXiaomiBackgroundPermissionGranted() ? "GRANTED" : "DENIED").append("\n");
-            summary.append("• Xiaomi Battery Optimization: ").append(isXiaomiBackgroundPermissionGranted() ? "DISABLED" : "ENABLED").append("\n");
-            summary.append("• Xiaomi Background Running: ").append(isXiaomiBackgroundPermissionGranted() ? "ALLOWED" : "RESTRICTED").append("\n");
+            summary.append("- Xiaomi Autostart: ").append(isXiaomiBackgroundPermissionGranted() ? "GRANTED" : "DENIED").append("\n");
+            summary.append("- Xiaomi Battery Optimization: ").append(isXiaomiBackgroundPermissionGranted() ? "DISABLED" : "ENABLED").append("\n");
+            summary.append("- Xiaomi Background Running: ").append(isXiaomiBackgroundPermissionGranted() ? "ALLOWED" : "RESTRICTED").append("\n");
         } else {
-            summary.append("• Xiaomi Permissions: NOT_APPLICABLE\n");
+            summary.append("- Xiaomi Permissions: NOT_APPLICABLE\n");
         }
         
         return summary.toString();

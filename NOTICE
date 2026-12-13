@@ -1,0 +1,11 @@
+WhiteBox
+Copyright 2026 ensapra
+
+This product is a modified version of NewBlackbox
+(https://github.com/ALEX5402/NewBlackbox), Copyright 2022 BlackBox,
+licensed under the Apache License, Version 2.0.
+
+NewBlackbox builds on VirtualApp, VirtualAPK, Dobby, xDL, BlackReflection
+and FreeReflection.
+
+Changes from NewBlackbox are listed in README.md under "Changes from NewBlackbox".
