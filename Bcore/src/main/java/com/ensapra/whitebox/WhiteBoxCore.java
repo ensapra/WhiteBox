@@ -960,6 +960,24 @@ public class WhiteBoxCore extends ClientConfiguration {
         HookManager.get().init();
     }
 
+    private android.content.ServiceConnection mServerConnection;
+
+    /** Binds to the server process for as long as this process lives; see ServerKeepAliveService. */
+    private void keepServerAwake() {
+        if (mServerConnection != null) return;
+        try {
+            mServerConnection = new android.content.ServiceConnection() {
+                @Override public void onServiceConnected(android.content.ComponentName name, android.os.IBinder service) { }
+                @Override public void onServiceDisconnected(android.content.ComponentName name) { }
+            };
+            Intent intent = new Intent();
+            intent.setClassName(getHostPkg(), com.ensapra.whitebox.core.system.ServerKeepAliveService.class.getName());
+            getContext().bindService(intent, mServerConnection, Context.BIND_AUTO_CREATE);
+        } catch (Throwable t) {
+            Slog.w(TAG, "Could not bind to the server process: " + t.getMessage());
+        }
+    }
+
     public void doCreate() {
         
         installSystemHooks();
@@ -984,7 +1002,7 @@ public class WhiteBoxCore extends ClientConfiguration {
                 ContentProviderDelegate.init();
             }
             if (!isServerProcess()) {
-                
+                keepServerAwake();
                 try {
                     ServiceManager.initBlackManager();
                 } catch (Exception e) {
